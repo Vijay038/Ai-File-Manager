@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI File Manager</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+}
+h1 { color: #38bdf8; }
+button, input {
+  margin: 10px 0;
+  padding: 12px;
+}
+button {
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+li {
+  padding: 10px;
+  background: #334155;
+  margin: 8px 0;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>AI File Manager</h1>
+<p>Manage your files easily.</p>
+
+<input type="file" id="files" multiple>
+<button onclick="clearFiles()">Clear Files</button>
+
+<h3>Selected Files</h3>
+<ul id="list"></ul>
+</div>
+
+<script>
+const picker = document.getElementById("files");
+const list = document.getElementById("list");
+
+picker.addEventListener("change", function() {
+  list.innerHTML = "";
+
+  Array.from(picker.files).forEach(file => {
+    const item = document.createElement("li");
+    item.textContent = file.name + " (" +
+      (file.size / 1024).toFixed(2) + " KB)";
+    list.appendChild(item);
+  });
+});
+
+function clearFiles() {
+  picker.value = "";
+  list.innerHTML = "";
+}
+</script>
+</body>
+</html>
